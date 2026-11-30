@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Organization architecture
+
+For cross-product or platform decisions, consult the [AI Slam architecture vision](https://github.com/Anaxiatech-AB/docs/blob/main/architecture/vision.md) and [engineering platform strategy](https://github.com/Anaxiatech-AB/docs/blob/main/engineering/platform-strategy.md). Products remain independently deployable; Ocean Discovery is a reference deployment, not a product constraint. Use the shared product boundaries and terminology; distinguish shipped capabilities from roadmap integration. Preserve repository-specific ADRs and instructions; resolve conflicts explicitly. Read only relevant sections for the task.
+
 ## Project Overview
 
 Anaxiatech AB company website - a single-page static site hosted on GitHub Pages at anaxiatech.se. The site showcases AI, DevSecOps, simulation, and enterprise systems capabilities with focus on defense, infrastructure, and maritime industries.
