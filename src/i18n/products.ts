@@ -28,7 +28,7 @@ export interface ProductsCopy {
     shellLabel: string; shellHeading: string; shellBody: string; shellFeatures: string[];
     pilotLabel: string; pilotHeading: string; pilotBody: string; pilotFeatures: string[];
     shellImgAlt: string; shellImgCaption: string;
-    mediaAlt: string; mediaCaption: string; status: string; cta: string;
+    mediaAlt: string; mediaCaption: string; status: string; cta: string; partnerLink: string;
   };
   vision: { eyebrow: string; heading: string; body: string; pill: string; cta: string; ctaSecondary: string };
 }
@@ -134,6 +134,7 @@ export const strings: Record<'en' | 'sv', ProductsCopy> = {
       mediaCaption: "ROV Pilot · bench test, development build",
       status: "In use at Ocean Discovery · in active development",
       cta: "Discuss Surface Ops",
+      partnerLink: "Our partner Ocean Discovery ↗",
     },
     vision: {
       eyebrow: "Platform status",
@@ -245,6 +246,7 @@ export const strings: Record<'en' | 'sv', ProductsCopy> = {
       mediaCaption: "ROV Pilot · bänktest, utvecklingsversion",
       status: "Används hos Ocean Discovery · under aktiv utveckling",
       cta: "Prata med oss om Surface Ops",
+      partnerLink: "Vår partner Ocean Discovery ↗",
     },
     vision: {
       eyebrow: "Plattformsstatus",

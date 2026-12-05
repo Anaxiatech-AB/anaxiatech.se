@@ -179,6 +179,7 @@ export interface Translations {
     shellCaption: string;
     pilotAlt: string;
     pilotCaption: string;
+    partnerLink: string;
   };
   about: {
     eyebrow: string;

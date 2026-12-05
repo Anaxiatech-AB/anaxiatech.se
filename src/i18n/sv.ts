@@ -187,6 +187,7 @@ export const t: Translations = {
     shellCaption: 'Surface Ops · skärmbild · karta © OpenStreetMap-bidragsgivare',
     pilotAlt: 'Skärmbild av ROV Pilots cockpit med kameravy, kurs och läge ovanpå bilden samt sonarstyrning',
     pilotCaption: 'ROV Pilot · bänktest',
+    partnerLink: 'Vår partner Ocean Discovery ↗',
   },
   about: {
     eyebrow: 'Om Anaxiatech',
