@@ -1,218 +1,87 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code in this repository.
 
 ## Project Overview
 
-Anaxiatech AB company website - a single-page static site hosted on GitHub Pages at anaxiatech.se. The site showcases AI, DevSecOps, simulation, and enterprise systems capabilities with focus on defense, infrastructure, and maritime industries.
+Anaxiatech AB company website (anaxiatech.se): a bilingual (EN/SV) static site built with **Astro 4**, deployed to **Cloudflare Pages** from `main`. It presents Anaxiatech's products (Crackz, Survey Ops, Surface Ops / ROV Pilot) and consulting work in AI, DevSecOps, simulation and subsea systems.
 
-**Tech Stack**: Vanilla HTML/CSS/JS, Jekyll (minimal), GitHub Pages
-**Theme**: Dark professional theme with brown/gold accents (#8b4513 primary, #cd853f accent)
-**No build process required** - open index.html directly or use local server
+**Tech stack**: Astro (`output: 'static'`), plain CSS, no UI framework, no client JS framework.
+**Theme**: Dark Catppuccin Mocha palette with aqua accent (`--aqua: #5eead4`); tokens in `src/styles/tokens.css`.
 
-## Development Commands
+## Commands
 
-### Local Development
 ```bash
-# Open directly in browser
-# Just double-click index.html, or:
-
-# Python 3 local server
-python3 -m http.server 8000
-
-# Python 2
-python -m SimpleHTTPServer 8000
-
-# Node.js
-npx http-server -p 8000
+npm ci            # install
+npm run dev       # dev server, http://localhost:4321
+npm run build     # static build to dist/
+npm run preview   # serve dist/
+npx tsc --noEmit  # typecheck: the only check that catches a missing/extra i18n key
 ```
 
-Then visit http://localhost:8000
+There are no tests. `npm run build` and `npx tsc --noEmit` must both pass; then check the changed pages in the browser at both `/en/` and `/sv/` (desktop and mobile width) and look at the console.
 
-### Deployment
-Changes to `main` branch auto-deploy to https://anaxiatech.se via GitHub Pages (1-2 min deployment time).
+## Deployment
 
-### Validation
-No automated tests. Manual validation required:
-- Visual inspection across all sections
-- Responsive testing (mobile/tablet/desktop)
-- Browser console for JS errors
-- Test all navigation links and smooth scrolling
-- Verify contact form mailto functionality
+- Push to `main` → Cloudflare Pages builds and deploys (`.claude/push-to-main-allowed` records that direct pushes to main are allowed here).
+- `.github/workflows/deploy.yml` only runs `npm ci && astro build` as a build check; it does not deploy.
+- `public/_redirects` (Cloudflare) sends `/` → `/en/`; `src/pages/index.astro` is a JS fallback that honours a `lang=sv` cookie.
+- `public/CNAME` and DNS: don't touch. `verify-dns.sh` is a local DNS check helper.
 
-## Architecture Overview
+## Layout
 
-### Single-Page Application Pattern
-The site uses client-side navigation with smooth scrolling between sections. All functionality is in three core files:
-
-**index.html** - Single-page layout with semantic sections (hero, services, projects, clients, about, contact)
-**assets/css/main.css** - Complete styling with CSS custom properties design system
-**assets/js/main.js** - Core functionality (smooth scroll, navbar effects, animations, mobile menu)
-**assets/js/contact-form.js** - Contact form with mailto fallback (see below)
-
-### Contact Form Implementation (CRITICAL)
-
-The contact form uses a **mailto fallback approach** instead of external services:
-
-```javascript
-// Opens user's email client with pre-filled subject/body
-window.location.href = `mailto:theresia.lundgren@anaxiatech.se?subject=${subject}&body=${body}`;
+```
+astro.config.mjs        static output, trailingSlash: 'always', i18n en (default) + sv, manual routing
+src/
+  layouts/Base.astro    <head>, nav, footer, language switch
+  pages/
+    index.astro         root redirect
+    en/index.astro      EN homepage
+    sv/index.astro      SV homepage
+    en/products/index.astro, sv/products/index.astro   → render <AiSlam lang=…/>
+    en/apps/…           Apps section (Anaxis Scoring: overview, privacy, support), English only; SV nav links to it as "Appar (EN)"
+  components/
+    AiSlam.astro        products page (AI Slam = Survey Ops + Crackz; Surface Ops + ROV Pilot section)
+    CrackzTour.astro    Crackz screenshot tour on the homepage
+    Apps.astro, AppDoc.astro   apps overview and app doc pages (copy in i18n/apps.ts)
+  i18n/
+    types.ts            Translations interface for homepage copy
+    en.ts, sv.ts        homepage copy
+    products.ts         products-page copy (ProductsCopy interface + en/sv strings)
+  styles/tokens.css     design tokens (colors, type)
+  styles/site.css       all component styles
+public/                 served as-is: assets/ (screenshots, previews, video), fonts/, favicon, sitemap.xml
 ```
 
-**Why this matters**:
-- No external dependencies or API keys needed
-- Always works regardless of network/service status
-- Includes spam filtering (crypto, bitcoin, loan, casino, viagra, pharmacy, multiple URLs)
-- Field validation (name/company max 100 chars, message max 2000 chars)
+### Copy and i18n: read before changing text
 
-**Trade-offs**:
-- User must have email client configured
-- Not as seamless as form services
-- No server-side submission tracking
+- **Both homepages share one markup.** `src/pages/en/index.astro` and `src/pages/sv/index.astro` are identical apart from the `i18n/en` vs `i18n/sv` import, `lang`, and `/en/` vs `/sv/` links. All visible copy (including alt text and captions) comes from `en.ts` / `sv.ts`. A text change is a change to `en.ts` + `sv.ts`, not to the markup. A markup change must be made to both pages. The safest way is to edit the SV page and regenerate EN: `sed 's#/sv/#/en/#g; s#i18n/sv#i18n/en#g; s#lang="sv"#lang="en"#g' src/pages/sv/index.astro > src/pages/en/index.astro`.
+- A missing key does **not** fail `npm run build`; it silently renders empty (verified). `npx tsc --noEmit` does fail on it, so run it after any i18n change.
+- List-valued copy (e.g. `consulting.svcNDeliver`) is a `string[]`, not a `' · '`-joined string, because items themselves can contain `·`.
+- The products page is fully driven by `src/i18n/products.ts` for both languages. Adding a field means updating the `ProductsCopy` interface and both `en` and `sv`.
+- Always change EN and SV together. Swedish copy should read as natural Swedish, not word-for-word translation.
 
-See `CONTACT_FORM_SETUP.md` for GitHub Issues API alternative (currently disabled).
+### Homepage section IDs (used by nav and cross-links)
 
-### CSS Architecture
+`#crackz`, `#survey-ops`, `#surface-ops`, `#capabilities`, `#industries`, `#projects`, `#about`, `#consulting`, `#engagements`, `#contact`. Products page links use `/en/products/#surface-ops` etc. Don't rename IDs without updating every link.
 
-**Design System**: Comprehensive CSS custom properties at `:root` level
-```css
---primary-color: #8b4513      /* Brown */
---accent-color: #cd853f       /* Peru/Gold */
---background-primary: #0d1117 /* Dark GitHub-style */
---text-primary: #f7fafc       /* Light text */
-```
+### Contact
 
-**Key Pattern**: Dark theme throughout with brown/earth tone accents (different from typical blue tech themes)
+The contact section is a `mailto:theresia.lundgren@anaxiatech.se` link. There is no form backend. (`.github/workflows/contact-form.yml` and `CONTACT_FORM_SETUP.md` belong to an older GitHub-Issues form approach and are unused by the Astro site.)
 
-**Responsive Strategy**: Mobile-first with breakpoints at 768px (tablet) and 1024px (desktop)
+## Legacy files: do not edit for site changes
 
-**BEM-like naming**: `.hero-title`, `.product-card`, `.nav-container` - component-based but not strict BEM
+The repo still contains the pre-Astro Jekyll/GitHub Pages site: root `index.html`, `assets/` (css/js/images), `_config.yml`, `robots.txt`, `crackz-hero-mockup.html`, and a stale `README.md`. They are **not** part of the Astro build. Site assets go in `public/`, pages in `src/`. Ask before deleting the legacy files.
 
-### JavaScript Architecture
+## Content rules
 
-**Modular Functions Pattern**: Each feature is an `init*()` function called on DOMContentLoaded
+- Product claims must match the real state of the product repos (e.g. Surface Ops / ROV Pilot live in `../../subbaltica/surface-ops`). Don't overstate: say "in development" or "not yet rig-verified" when that's the truth, and label illustrations as illustrative.
+- Don't publish customer-confidential details, internal hostnames or vessel or rig specifics without the owner's OK.
+- Screenshots and media go in `public/assets/`. Give `<img>` real `width`/`height`, `loading="lazy"` below the fold, and descriptive `alt` text in both languages.
+- External links: `rel="noopener noreferrer"` when using `target="_blank"`.
 
-```javascript
-initSmoothScrolling()      // Smooth scroll with navbar offset calculation
-initNavbarScrollEffect()   // Dynamic shadow based on scroll position
-initContactForm()          // Form validation + mailto handling
-initScrollAnimations()     // Intersection Observer for fade-in effects
-initMobileMenu()          // Programmatically injected mobile nav
-```
+## Conventions
 
-**Critical Detail - Navbar Offset**: Smooth scrolling accounts for fixed navbar height to prevent content being hidden behind it:
-```javascript
-const navbarHeight = document.querySelector('.navbar').offsetHeight;
-const targetPosition = targetElement.offsetTop - navbarHeight;
-```
-
-**Intersection Observer Pattern**: Elements animate in on scroll using opacity/transform transitions. Elements start with `opacity: 0` and `translateY(20px)`, then transition to visible when entering viewport.
-
-**Mobile Menu**: Entirely JavaScript-generated (button + styles injected at runtime). Not in HTML markup.
-
-### Project-Specific Content Structure
-
-**Three Major Projects**:
-1. **Crackz** - AI infrastructure inspection (PyTorch, U-Net, Docker/K8s, Azure Batch)
-2. **WreckGame** - Unreal Engine ROV simulation (C++, photogrammetry)
-3. **Ocean Discovery** - M/S Estonia reinvestigation IT infrastructure
-
-**Six Service Categories**: AI & Automation, System Architecture, Platform & DevSecOps, Simulation & Digital Environments, Mobile & IoT, Government & Defense
-
-**Client Highlights**: Discovery+/Warner Brothers, SAAB (Aurora & Missiles), Ericsson, Ocean Discovery, Government agencies
-
-## Important Constraints
-
-### What NOT to Change
-- **CNAME file** - Custom domain configuration (anaxiatech.se)
-- **Section IDs** - Used for navigation (#home, #services, #projects, #clients, #about, #contact)
-- **Jekyll theme** - Must stay "minimal" for GitHub Pages compatibility
-- **No dependencies** - Site intentionally has no package.json, no npm modules, no frameworks
-
-### Required Assets
-Ensure these exist in `assets/images/`:
-- `logo_icon.png` - Navbar logo
-- `anaxia_ny_logga.png` - Hero section and OG image
-- `crackz-logo.png` - Projects section
-- `services/*.jpg` - Service card images (6 images)
-
-### External Links Pattern
-```html
-<a href="external-url" rel="noopener noreferrer">Link</a>
-```
-Always use `rel="noopener noreferrer"` for security on external links opening in new tabs.
-
-## Development Patterns
-
-### Adding New Section
-1. Add `<section id="new-section">` in index.html
-2. Add nav link: `<li><a href="#new-section" class="nav-link">Label</a></li>`
-3. Style with BEM-like classes in main.css using CSS custom properties
-4. Test smooth scrolling and mobile responsiveness
-5. Add to `initScrollAnimations()` if fade-in animation desired
-
-### Updating Theme Colors
-Modify CSS custom properties in `:root` (main.css lines 1-49). All colors derive from these variables:
-- Primary: `--primary-color` (brown #8b4513)
-- Accent: `--accent-color` (gold #cd853f)
-- Backgrounds: `--background-primary`, `--background-secondary`, `--background-accent`
-- Text: `--text-primary`, `--text-secondary`, `--text-muted`
-
-**Accessibility**: Maintain WCAG AA contrast ratios (4.5:1 for normal text, 3:1 for large text)
-
-### Form Modifications
-If changing contact form behavior:
-- Validation is split between main.js and contact-form.js (both validate on submit)
-- Spam filters in `contact-form.js` lines 49-66
-- Email regex: `/^[^\s@]+@[^\s@]+\.[^\s@]+$/`
-- Mailto fallback is the primary mechanism (lines 72-78)
-
-## GitHub Pages Specifics
-
-**Domain**: anaxiatech.se via CNAME + DNS A records at registrar
-**SSL**: Automatically managed by GitHub Pages
-**Jekyll Config**: `_config.yml` with minimal settings (title, email, description, baseurl)
-**Excluded Files**: Gemfile, node_modules, vendor/* (see _config.yml lines 14-21)
-
-**Deployment**: Automatic on push to `main`. No GitHub Actions workflow needed for deployment (GitHub Pages handles it). Check Actions tab if deployment issues occur.
-
-## Code Conventions
-
-### HTML
-- Semantic HTML5: `<header>`, `<nav>`, `<section>`, `<footer>`
-- 2-space indentation (but some areas use 4 - be consistent within files)
-- Descriptive IDs matching section names
-- ARIA attributes where applicable (especially for mobile menu)
-
-### CSS
-- Mobile-first: Base styles for mobile, `@media (min-width: 768px)` for larger screens
-- Low specificity: Prefer classes over IDs for styling
-- Logical property grouping: Layout → Typography → Colors → Effects
-- All measurements use rem/em (except border-radius in px acceptable)
-
-### JavaScript
-- ES6+ syntax (const/let, arrow functions, template literals)
-- No inline event handlers - use addEventListener
-- Graceful degradation (check element existence before manipulation)
-- Comment complex logic (see throttle function, Intersection Observer config)
-
-## Contact & Collaboration
-
-**Email**: theresia.lundgren@anaxiatech.se
-**GitHub**: https://github.com/Anaxiatech-AB
-**LinkedIn**: https://www.linkedin.com/in/theresialundgren/
-**Location**: Stockholm, Sweden
-
-**Notable Collaboration**: Ocean Discovery (offshore systems, M/S Estonia reinvestigation IT infrastructure)
-
-## Quick Reference
-
-| Task | Command/Action |
-|------|----------------|
-| Run locally | `python3 -m http.server 8000` |
-| Test changes | Open http://localhost:8000, check all sections + console |
-| Deploy | Push to `main` branch (auto-deploys in 1-2 min) |
-| Update colors | Edit `:root` CSS variables in main.css |
-| Add section | HTML section + nav link + CSS styles + test scrolling |
-| Modify form | Edit contact-form.js spam filters or validation |
-| Check deployment | Visit https://anaxiatech.se after 2 min |
+- CSS: use the tokens in `tokens.css`; don't hardcode colors. Component-style class names (`.product`, `.surface-feature__grid`), BEM-like but not strict.
+- Keep accessibility at WCAG AA contrast on the dark background.
+- No new npm dependencies without a reason; the site is intentionally just Astro.
