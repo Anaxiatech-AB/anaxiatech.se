@@ -2,6 +2,10 @@
 
 Guidance for Claude Code in this repository.
 
+## Organization architecture
+
+For cross-product or platform decisions, consult the [AI Slam architecture vision](https://github.com/Anaxiatech-AB/docs/blob/main/architecture/vision.md) and [engineering platform strategy](https://github.com/Anaxiatech-AB/docs/blob/main/engineering/platform-strategy.md). Products remain independently deployable; Ocean Discovery is a reference deployment, not a product constraint. Use the shared product boundaries and terminology; distinguish shipped capabilities from roadmap integration. Preserve repository-specific ADRs and instructions; resolve conflicts explicitly. Read only relevant sections for the task.
+
 ## Project Overview
 
 Anaxiatech AB company website (anaxiatech.se): a bilingual (EN/SV) static site built with **Astro 4**, deployed to **Cloudflare Pages** from `main`. It presents Anaxiatech's products (Crackz, Survey Ops, Surface Ops / ROV Pilot) and consulting work in AI, DevSecOps, simulation and subsea systems.
