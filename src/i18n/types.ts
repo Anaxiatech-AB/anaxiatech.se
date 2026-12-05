@@ -48,6 +48,8 @@ export interface Translations {
     stat3Label: string;
     stat3Caption: string;
     stat4Value: string;
+    stat4Unit: string;
+    step2Cmd: string;
     stat4Label: string;
     stat4Caption: string;
     step1Title: string;
@@ -78,13 +80,15 @@ export interface Translations {
     lede: string;
     ctaLearn: string;
     ctaDemo: string;
-    stat1Value: string; stat1Label: string; stat1Caption: string;
+    stat1Value: string; stat1Unit: string; stat1Label: string; stat1Caption: string;
     stat2Value: string; stat2Label: string; stat2Caption: string;
     stat3Value: string; stat3Label: string; stat3Caption: string;
     step1Title: string; step1Body: string;
     step2Title: string; step2Body: string;
     step3Title: string; step3Body: string;
     step4Title: string; step4Body: string;
+    mapAlt: string; mapCaption: string;
+    projectAlt: string; projectCaption: string;
   };
   capabilities: {
     eyebrow: string;
@@ -157,6 +161,24 @@ export interface Translations {
     proj5K1: string; proj5V1: string;
     proj5K2: string; proj5V2: string;
     proj5K3: string; proj5V3: string;
+    proj6Status: string;
+    proj6Body: string;
+    proj6K1: string; proj6V1: string;
+    proj6K2: string; proj6V2: string;
+    proj6K3: string; proj6V3: string;
+    proj3Alt: string;
+    proj6Alt: string;
+    proj6Link: string;
+  };
+  surfaceOps: {
+    eyebrow: string;
+    heading: string;
+    lede: string;
+    cta: string;
+    shellAlt: string;
+    shellCaption: string;
+    pilotAlt: string;
+    pilotCaption: string;
   };
   about: {
     eyebrow: string;
@@ -176,12 +198,12 @@ export interface Translations {
     clearanceNote: string;
     ctaEngagements: string;
     ctaTalk: string;
-    svc1Title: string; svc1One: string; svc1Body: string; svc1Deliver: string;
-    svc2Title: string; svc2One: string; svc2Body: string; svc2Deliver: string;
-    svc3Title: string; svc3One: string; svc3Body: string; svc3Deliver: string;
-    svc4Title: string; svc4One: string; svc4Body: string; svc4Deliver: string;
-    svc5Title: string; svc5One: string; svc5Body: string; svc5Deliver: string;
-    svc6Title: string; svc6One: string; svc6Body: string; svc6Deliver: string;
+    svc1Title: string; svc1One: string; svc1Body: string; svc1Deliver: string[];
+    svc2Title: string; svc2One: string; svc2Body: string; svc2Deliver: string[];
+    svc3Title: string; svc3One: string; svc3Body: string; svc3Deliver: string[];
+    svc4Title: string; svc4One: string; svc4Body: string; svc4Deliver: string[];
+    svc5Title: string; svc5One: string; svc5Body: string; svc5Deliver: string[];
+    svc6Title: string; svc6One: string; svc6Body: string; svc6Deliver: string[];
     deliverLabel: string;
   };
   engagements: {

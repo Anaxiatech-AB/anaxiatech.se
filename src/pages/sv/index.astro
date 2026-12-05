@@ -107,7 +107,7 @@ import { t } from '../../i18n/sv';
           <div class="stats__caption">{t.crackz.stat3Caption}</div>
         </div>
         <div class="stats__item">
-          <div class="stats__value">250–750<span class="unit">KSEK</span></div>
+          <div class="stats__value">{t.crackz.stat4Value}<span class="unit">{t.crackz.stat4Unit}</span></div>
           <div class="stats__label">{t.crackz.stat4Label}</div>
           <div class="stats__caption">{t.crackz.stat4Caption}</div>
         </div>
@@ -124,7 +124,7 @@ import { t } from '../../i18n/sv';
         <div class="workflow__step">
           <h4>{t.crackz.step2Title}</h4>
           <p>{t.crackz.step2Body}</p>
-          <div class="cmd"><span class="prompt">›</span>Verktyg → Maskredigerare</div>
+          <div class="cmd"><span class="prompt">›</span>{t.crackz.step2Cmd}</div>
         </div>
         <div class="workflow__step">
           <h4>{t.crackz.step3Title}</h4>
@@ -185,7 +185,7 @@ import { t } from '../../i18n/sv';
 
       <div class="stats">
         <div class="stats__item">
-          <div class="stats__value">{t.surveyOps.stat1Value}</div>
+          <div class="stats__value">{t.surveyOps.stat1Value}<span class="unit">{t.surveyOps.stat1Unit}</span></div>
           <div class="stats__label">{t.surveyOps.stat1Label}</div>
           <div class="stats__caption">{t.surveyOps.stat1Caption}</div>
         </div>
@@ -208,9 +208,9 @@ import { t } from '../../i18n/sv';
             <span class="title mono">survey-ops · catalog map</span>
           </div>
           <img class="slam-together__shot" src="/assets/survey-ops-map.png"
-               alt="Survey Ops katalogkarta — alla inspelningar plottade per projekt"
+               alt={t.surveyOps.mapAlt}
                width="2000" height="1411" loading="lazy" decoding="async" />
-          <div class="slam-together__caption">Katalog · geospatial kartvy</div>
+          <div class="slam-together__caption">{t.surveyOps.mapCaption}</div>
         </div>
         <div class="slam-together__panel">
           <div class="tour__window-chrome">
@@ -218,9 +218,9 @@ import { t } from '../../i18n/sv';
             <span class="title mono">survey-ops · project detail</span>
           </div>
           <img class="slam-together__shot" src="/assets/survey-ops-project.png"
-               alt="Survey Ops projektdetaljsida — SS Franken med inbäddad karta och metadata"
+               alt={t.surveyOps.projectAlt}
                width="2000" height="1411" loading="lazy" decoding="async" />
-          <div class="slam-together__caption">Projektdetalj · SS Franken-survey</div>
+          <div class="slam-together__caption">{t.surveyOps.projectCaption}</div>
         </div>
       </div>
 
@@ -249,19 +249,19 @@ import { t } from '../../i18n/sv';
   <section id="surface-ops" class="section product surface-feature">
     <div class="wrap surface-feature__grid">
       <div>
-        <span class="eyebrow">Undervattensoperationer · Under aktiv utveckling</span>
-        <h2 class="h2">Surface Ops. ROV Pilot.</h2>
-        <p class="lede">En anpassningsbar arbetsyta för teamet på ytan, med ROV Pilot som dedikerad cockpit för farkosten. Surface samlar redan telemetri, video, Photo Ops och nätverkshälsa; ROV Pilot har en fungerande cockpit, simulatorstöd och en farkostdrivrutin.</p>
-        <div class="hero__ctas"><a href="/sv/products/#surface-ops" class="btn btn--primary">Utforska produkterna</a></div>
+        <span class="eyebrow">{t.surfaceOps.eyebrow}</span>
+        <h2 class="h2">{t.surfaceOps.heading}</h2>
+        <p class="lede">{t.surfaceOps.lede}</p>
+        <div class="hero__ctas"><a href="/sv/products/#surface-ops" class="btn btn--primary">{t.surfaceOps.cta}</a></div>
       </div>
       <div class="surface-feature__visuals">
         <a href="/sv/products/#surface-ops" class="surface-feature__visual">
-          <img src="/assets/surface-ops-preview.svg" alt="Illustration av Surface Ops arbetsyta med flera paneler" width="1200" height="720" loading="lazy" decoding="async" />
-          <span>Surface Ops · illustrativ förhandsvisning</span>
+          <img src="/assets/surface-ops-screenshot.webp" alt={t.surfaceOps.shellAlt} width="1282" height="832" loading="lazy" decoding="async" />
+          <span>{t.surfaceOps.shellCaption}</span>
         </a>
         <a href="/sv/products/#surface-ops" class="surface-feature__visual">
-          <img src="/assets/rov-pilot-preview.svg" alt="Illustration av ROV Pilots cockpit" width="1200" height="720" loading="lazy" decoding="async" />
-          <span>ROV Pilot · illustrativ förhandsvisning</span>
+          <img src="/assets/rov-pilot-screenshot.webp" alt={t.surfaceOps.pilotAlt} width="1920" height="1080" loading="lazy" decoding="async" />
+          <span>{t.surfaceOps.pilotCaption}</span>
         </a>
       </div>
     </div>
@@ -413,7 +413,7 @@ import { t } from '../../i18n/sv';
           </ul>
         </article>
         <article class="proj">
-          <img class="proj__shot" src="/assets/survey-ops.webp" alt="Survey Ops Portal-dashboard — katalog och inmatning av marina survey-data" width="1280" height="812" loading="lazy" decoding="async" />
+          <img class="proj__shot" src="/assets/survey-ops.webp" alt={t.projects.proj3Alt} width="1280" height="812" loading="lazy" decoding="async" />
           <div class="proj__head"><span class="proj__num">03</span><span class="proj__status proj__status--rnd">{t.projects.proj5Status}</span></div>
           <h3>Survey Ops Portal</h3>
           <p>{t.projects.proj5Body}</p>
@@ -424,11 +424,11 @@ import { t } from '../../i18n/sv';
           </ul>
         </article>
         <article class="proj">
-          <img class="proj__shot" src="/assets/rov-pilot-preview.svg" alt="Illustration av ROV Pilots cockpit" width="1200" height="720" loading="lazy" decoding="async" />
+          <img class="proj__shot" src="/assets/rov-pilot-screenshot.webp" alt={t.projects.proj6Alt} width="1920" height="1080" loading="lazy" decoding="async" />
           <div class="proj__head"><span class="proj__num">04</span><span class="proj__status proj__status--rnd">{t.projects.proj6Status}</span></div>
           <h3>ROV-Pilot</h3>
           <p>{t.projects.proj6Body}</p>
-          <a href="/sv/products/#surface-ops" class="proj__link">Utforska Surface Ops och ROV Pilot →</a>
+          <a href="/sv/products/#surface-ops" class="proj__link">{t.projects.proj6Link}</a>
           <ul class="proj__bullets">
             <li><span class="k">{t.projects.proj6K1}</span> {t.projects.proj6V1}</li>
             <li><span class="k">{t.projects.proj6K2}</span> {t.projects.proj6V2}</li>
@@ -503,32 +503,32 @@ import { t } from '../../i18n/sv';
         <article class="service">
           <div class="service__head"><span class="service__num">01</span><div class="service__title-block"><h3 class="service__title">{t.consulting.svc1Title}</h3><div class="service__one">{t.consulting.svc1One}</div></div></div>
           <p class="service__body">{t.consulting.svc1Body}</p>
-          <div class="service__deliver"><span class="service__deliver-label">{t.consulting.deliverLabel}</span><ul>{t.consulting.svc1Deliver.split(' · ').map(item => <li>{item}</li>)}</ul></div>
+          <div class="service__deliver"><span class="service__deliver-label">{t.consulting.deliverLabel}</span><ul>{t.consulting.svc1Deliver.map(item => <li>{item}</li>)}</ul></div>
         </article>
         <article class="service">
           <div class="service__head"><span class="service__num">02</span><div class="service__title-block"><h3 class="service__title">{t.consulting.svc2Title}</h3><div class="service__one">{t.consulting.svc2One}</div></div></div>
           <p class="service__body">{t.consulting.svc2Body}</p>
-          <div class="service__deliver"><span class="service__deliver-label">{t.consulting.deliverLabel}</span><ul>{t.consulting.svc2Deliver.split(' · ').map(item => <li>{item}</li>)}</ul></div>
+          <div class="service__deliver"><span class="service__deliver-label">{t.consulting.deliverLabel}</span><ul>{t.consulting.svc2Deliver.map(item => <li>{item}</li>)}</ul></div>
         </article>
         <article class="service">
           <div class="service__head"><span class="service__num">03</span><div class="service__title-block"><h3 class="service__title">{t.consulting.svc3Title}</h3><div class="service__one">{t.consulting.svc3One}</div></div></div>
           <p class="service__body">{t.consulting.svc3Body}</p>
-          <div class="service__deliver"><span class="service__deliver-label">{t.consulting.deliverLabel}</span><ul>{t.consulting.svc3Deliver.split(' · ').map(item => <li>{item}</li>)}</ul></div>
+          <div class="service__deliver"><span class="service__deliver-label">{t.consulting.deliverLabel}</span><ul>{t.consulting.svc3Deliver.map(item => <li>{item}</li>)}</ul></div>
         </article>
         <article class="service">
           <div class="service__head"><span class="service__num">04</span><div class="service__title-block"><h3 class="service__title">{t.consulting.svc4Title}</h3><div class="service__one">{t.consulting.svc4One}</div></div></div>
           <p class="service__body">{t.consulting.svc4Body}</p>
-          <div class="service__deliver"><span class="service__deliver-label">{t.consulting.deliverLabel}</span><ul>{t.consulting.svc4Deliver.split(' · ').map(item => <li>{item}</li>)}</ul></div>
+          <div class="service__deliver"><span class="service__deliver-label">{t.consulting.deliverLabel}</span><ul>{t.consulting.svc4Deliver.map(item => <li>{item}</li>)}</ul></div>
         </article>
         <article class="service">
           <div class="service__head"><span class="service__num">05</span><div class="service__title-block"><h3 class="service__title">{t.consulting.svc5Title}</h3><div class="service__one">{t.consulting.svc5One}</div></div></div>
           <p class="service__body">{t.consulting.svc5Body}</p>
-          <div class="service__deliver"><span class="service__deliver-label">{t.consulting.deliverLabel}</span><ul>{t.consulting.svc5Deliver.split(' · ').map(item => <li>{item}</li>)}</ul></div>
+          <div class="service__deliver"><span class="service__deliver-label">{t.consulting.deliverLabel}</span><ul>{t.consulting.svc5Deliver.map(item => <li>{item}</li>)}</ul></div>
         </article>
         <article class="service">
           <div class="service__head"><span class="service__num">06</span><div class="service__title-block"><h3 class="service__title">{t.consulting.svc6Title}</h3><div class="service__one">{t.consulting.svc6One}</div></div></div>
           <p class="service__body">{t.consulting.svc6Body}</p>
-          <div class="service__deliver"><span class="service__deliver-label">{t.consulting.deliverLabel}</span><ul>{t.consulting.svc6Deliver.split(' · ').map(item => <li>{item}</li>)}</ul></div>
+          <div class="service__deliver"><span class="service__deliver-label">{t.consulting.deliverLabel}</span><ul>{t.consulting.svc6Deliver.map(item => <li>{item}</li>)}</ul></div>
         </article>
       </div>
     </div>
